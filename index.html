@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Leaflet Map CSS -->
+<link
+ rel="stylesheet"
+ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<!-- Leaflet Map JavaScript -->
+<script
+ src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Connect</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header>
+        <div class="logo">Campus Connect</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#campus">Campus Map</a>
+            <a href="#resources">Resources</a>
+            <a href="#opportunities">Opportunities</a>
+            <a href="#notices">Academic Updates</a>
+            <a href="#games">Games</a>
+        </nav>
+    </header>
+
+
+    <!-- HOMEPAGE -->
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-layout">
+                <div class="hero-copy">
+                    <p class="hero-eyebrow">YOUR CAMPUS, CONNECTED</p>
+                    <h1>Make campus life easier.</h1>
+                    <p class="hero-description">
+                        Find your way around campus, discover study resources, explore
+                        opportunities, and stay up to date with the latest notices—all
+                        from one student-friendly hub.
+                    </p>
+
+                    <div class="hero-actions">
+                        <label class="sr-only" for="searchBox">Search Campus Connect</label>
+                        <input
+                            type="search"
+                            id="searchBox"
+                            placeholder="Try “library”, “physics” or “workshop”"
+                        >
+                        <button type="button" onclick="searchWebsite()">Search the hub</button>
+                        <a class="hero-link" href="#campus-navigator">Explore campus <span aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+
+                <div class="hero-art" aria-hidden="true">
+                    <div class="hero-art-orbit"></div>
+                    <div class="hero-dashboard">
+                        <div class="dashboard-header">
+                            <div>
+                                <span class="dashboard-kicker">YOUR CAMPUS TODAY</span>
+                                <strong>Pick your next stop</strong>
+                            </div>
+                            <span class="dashboard-live"><i></i> LIVE</span>
+                        </div>
+
+                        <div class="dashboard-map">
+                            <div class="dashboard-route route-main"></div>
+                            <div class="dashboard-route route-branch"></div>
+                            <span class="map-place place-library">📚</span>
+                            <span class="map-place place-you">🧑‍🎓</span>
+                            <span class="map-place place-cafe">☕</span>
+                            <span class="map-place place-event">✦</span>
+                            <span class="map-label label-library">LIBRARY</span>
+                            <span class="map-label label-cafe">CAFE</span>
+                        </div>
+
+                        <div class="dashboard-footer">
+                            <span class="dashboard-avatar">✳</span>
+                            <span><strong>Campus, in your pocket</strong><small>Explore · Learn · Discover</small></span>
+                            <span class="dashboard-arrow">↗</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-float-chip chip-library">
+                        <span class="chip-icon">📍</span>
+                        <span><strong>Central Library</strong><small>Your next study spot</small></span>
+                    </div>
+                    <div class="hero-float-chip chip-events">
+                        <span class="chip-icon">✨</span>
+                        <span><strong>Something happening</strong><small>Find your next idea</small></span>
+                    </div>
+                    <span class="hero-art-spark spark-one">✦</span>
+                    <span class="hero-art-spark spark-two">✳</span>
+                </div>
+            </div>
+
+            <div class="hero-highlights" aria-label="What you can do with Campus Connect">
+                <a class="hero-highlight" href="#campus-navigator">
+                    <span class="highlight-icon" aria-hidden="true">⌖</span>
+                    <span><strong>Find your way</strong><small>Explore campus places and navigation tools.</small></span>
+                </a>
+                <a class="hero-highlight" href="#resources">
+                    <span class="highlight-icon" aria-hidden="true">✦</span>
+                    <span><strong>Learn in one place</strong><small>Browse study resources by subject.</small></span>
+                </a>
+                <a class="hero-highlight" href="#opportunities">
+                    <span class="highlight-icon" aria-hidden="true">↗</span>
+                    <span><strong>Stay in the loop</strong><small>Find events, opportunities, and notices.</small></span>
+                </a>
+            </div>
+
+            <div class="hero-ticker" aria-label="Campus navigation, learning resources, student events, and campus updates">
+                <span class="ticker-label">CAMPUS CONNECT</span>
+                <div class="ticker-window">
+                    <div class="ticker-track" aria-hidden="true">
+                        <span>Find your next campus spot</span><b>✳</b>
+                        <span>Make room for new ideas</span><b>✳</b>
+                        <span>Discover what’s happening</span><b>✳</b>
+                        <span>Stay connected, every day</span><b>✳</b>
+                        <span>Find your next campus spot</span><b>✳</b>
+                        <span>Make room for new ideas</span><b>✳</b>
+                        <span>Discover what’s happening</span><b>✳</b>
+                        <span>Stay connected, every day</span><b>✳</b>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- CAMPUS NAVIGATOR SECTION -->
+
+<section id="campus-navigator" class="navigator-section">
+
+    <h2>Campus Navigator</h2>
+
+    <p class="navigator-description">
+        Explore your campus with your personal animated guide.
+    </p>
+
+    <!-- Destination selection -->
+
+    <div class="navigator-controls">
+
+        <select id="destination">
+            <option value="">Select your destination</option>
+            <option value="library">Library</option>
+            <option value="canteen">Canteen / Nandini Cafe</option>
+            <option value="lab">Computer Science Lab</option>
+            <option value="auditorium">Auditorium</option>
+        </select>
+
+        <button onclick="startNavigation()">
+            Start Navigation
+        </button>
+
+    </div>
+
+    <section class="campus-explorer" id="live-map">
+        <h2>📍 Campus Explorer</h2>
+        <p>Share your location to see your student marker move across the campus map.</p>
+
+        <div class="map-controls">
+            <button type="button" onclick="startTracking()">Start Live Location</button>
+            <button type="button" onclick="stopTracking()">Stop</button>
+        </div>
+
+        <p id="locationStatus" aria-live="polite">Press Start Live Location to begin.</p>
+        <div id="outdoorMap" style="display:none;"></div>
+    </section>
+
+    <!-- Navigation mode -->
+
+    <div class="mode-buttons">
+
+        <button onclick="showMapMode()">Map Mode</button>
+
+        <button onclick="showARMode()">AR Mode</button>
+
+        <button onclick="startGPS()">My Location</button>
+
+    </div>
+
+    <!-- Map -->
+
+    <div id="map-container">
+        <div id="campusMap"></div>
+    </div>
+
+    <!-- Animated character -->
+
+    <div class="buddy-panel">
+
+        <div id="buddy" class="buddy">
+            🎒
+        </div>
+
+        <div>
+            <h3>Campus Buddy</h3>
+            <p id="buddyMessage">
+                Hello! Where would you like to go?
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Navigation information -->
+
+    <div class="navigation-info">
+
+        <h3 id="directionText">
+            Select a destination to begin.
+        </h3>
+
+        <p id="distanceText">
+            Distance: Not available
+        </p>
+
+    </div>
+
+    <!-- AR CAMERA VIEW -->
+
+    <div id="ar-container" class="ar-container">
+
+        <video id="camera" autoplay playsinline></video>
+
+        <div id="arBuddy" class="ar-buddy" aria-hidden="true">🧑‍🎓</div>
+
+        <div class="ar-overlay">
+
+            <div id="arDistance">
+                Destination ahead
+            </div>
+
+            <div id="arArrow">
+                ⬆
+            </div>
+
+            <div id="arInstruction">
+                Choose a destination, then start AR navigation.
+            </div>
+
+            <div id="arAccuracy" class="ar-accuracy">
+                GPS accuracy unavailable
+            </div>
+
+        </div>
+
+        <button type="button" onclick="stopAR()" aria-label="Close camera">×</button>
+
+    </div>
+
+    <!-- Indoor QR checkpoint -->
+
+    <div class="qr-section">
+
+        <h3>Indoor Navigation</h3>
+
+        <p>
+            Scan a campus checkpoint QR code to update
+            your indoor location.
+        </p>
+
+        <button onclick="scanCheckpoint('entrance')">
+            Entrance Checkpoint
+        </button>
+
+        <button onclick="scanCheckpoint('floor1')">
+            First Floor Checkpoint
+        </button>
+
+        <button onclick="scanCheckpoint('floor2')">
+            Second Floor Checkpoint
+        </button>
+
+        <p id="checkpointStatus">
+            No checkpoint selected.
+        </p>
+
+    </div>
+
+</section>
+
+    <!-- MODULE 1: CAMPUS NAVIGATOR -->
+
+    <section class="module" id="campus">
+
+        <p class="section-eyebrow">FIND YOUR PLACE</p>
+        <h2>📢 Campus Buzz</h2>
+
+        <p>Find your way around the college campus.</p>
+
+        <input
+            type="text"
+            id="campusSearch"
+            placeholder="Search classrooms, library, labs..."
+        >
+
+        <div class="card-container" id="campusList"></div>
+
+    </section>
+    <!-- MODULE 2: ACADEMIC RESOURCES -->
+
+    <section class="module" id="resources">
+
+        <p class="section-eyebrow">LEARN SOMETHING NEW</p>
+        <h2>📚 The Study Zone</h2>
+
+        <p>Access study materials and learning resources.</p>
+
+        <select id="subjectFilter">
+            <option value="all">All Subjects</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Physics">Physics</option>
+            <option value="Programming">Programming</option>
+            <option value="Electronics">Electronics</option>
+        </select>
+
+        <div class="card-container" id="resourceList"></div>
+
+    </section>
+
+
+    <!-- MODULE 3: EVENTS AND OPPORTUNITIES -->
+
+    <section class="module" id="opportunities">
+
+        <p class="section-eyebrow">MAKE IT HAPPEN</p>
+        <h2>🚀 What's Happening?</h2>
+
+        <p>Discover opportunities beyond the classroom.</p>
+
+        <div class="card-container" id="eventList"></div>
+
+    </section>
+
+
+    <!-- MODULE 4: ACADEMIC UPDATES -->
+
+    <section class="module" id="notices">
+
+        <p class="section-eyebrow">ACADEMIC UPDATES</p>
+        <h2>Academic Notice Board</h2>
+
+        <p>Keep track of classes, assignments, exams, and study resources.</p>
+
+        <div id="noticeList"></div>
+
+    </section>
+
+    <section class="games-section" id="games">
+        <div class="games-shell">
+            <div class="games-header">
+                <p class="section-eyebrow">TAKE A CAMPUS BREAK</p>
+                <h2>Campus Games</h2>
+                <p>Just-for-fun campus games, separate from real navigation.</p>
+                <span class="games-disclaimer">GAMES ONLY · NOT FOR REAL-WORLD DIRECTIONS</span>
+            </div>
+
+            <div class="games-grid">
+                <div class="campus-game">
+                    <div class="game-heading">
+                        <h3>Walk the BMSIT Campus</h3>
+                        <span class="game-badge">GAME 01</span>
+                    </div>
+                    <p>Explore a stylized BMSIT campus map. Guide your student with WASD, arrow keys, or the on-screen controls. Building positions are approximate.</p>
+                    <div class="game-destination">
+                        <label for="gameDestination">Choose a game destination</label>
+                        <select id="gameDestination">
+                            <option value="">Select a destination</option>
+                            <option value="library">Central Library</option>
+                            <option value="canteen">Nandini Cafe</option>
+                            <option value="lab">Computer Lab</option>
+                            <option value="auditorium">Auditorium</option>
+                        </select>
+                    </div>
+                    <canvas id="campusGame" width="960" height="460" tabindex="0" role="img" aria-label="Stylized, approximate BMSIT campus map. Use arrow keys or WASD to guide your student."></canvas>
+                    <p id="gameStatus" class="game-status" aria-live="polite">Choose a game destination, then start your campus walk.</p>
+                    <div class="game-actions">
+                        <button type="button" id="startCampusGame">Start Walk</button>
+                        <button type="button" id="resetCampusGame">Reset</button>
+                    </div>
+                    <div class="game-pad" aria-label="Movement controls">
+                        <button type="button" data-game-direction="up" aria-label="Move up">↑</button>
+                        <div>
+                            <button type="button" data-game-direction="left" aria-label="Move left">←</button>
+                            <button type="button" data-game-direction="down" aria-label="Move down">↓</button>
+                            <button type="button" data-game-direction="right" aria-label="Move right">→</button>
+                        </div>
+                    </div>
+                </div>
+
+                <article class="fun-game-card coin-game">
+                    <div class="fun-game-heading">
+                        <span class="fun-game-icon" aria-hidden="true">🪙</span>
+                        <span class="game-badge">GAME 02 · AR</span>
+                    </div>
+                    <h3>Campus Coin Hunt</h3>
+                    <p>Use your rear camera as the backdrop and tap the floating coins before time runs out.</p>
+                    <div class="coin-stats" aria-live="polite">
+                        <span>Time <strong id="coinTime">30s</strong></span>
+                        <span>Coins <strong id="coinScore">0</strong></span>
+                    </div>
+                    <div class="coin-arena" id="coinArena">
+                        <video id="coinCamera" autoplay playsinline muted aria-label="Live rear camera view"></video>
+                        <div class="coin-placeholder" id="coinPlaceholder">
+                            <span aria-hidden="true">📷</span>
+                            <strong>Your camera view will appear here</strong>
+                            <small>Tap Start AR Coin Hunt to request camera access.</small>
+                        </div>
+                        <div class="coin-overlay" id="coinOverlay" aria-label="Floating game coins"></div>
+                        <span class="coin-ar-label">CAMERA AR · GAME OVERLAY</span>
+                    </div>
+                    <p class="coin-safety-note">The coins are screen overlays, not anchored to real places. Stay still while playing; this is not a directions tool.</p>
+                    <p class="coin-status" id="coinStatus" aria-live="polite">Camera is off. Start the hunt when you're ready.</p>
+                    <div class="coin-actions">
+                        <button type="button" class="fun-game-button" id="coinStart">Start AR Coin Hunt</button>
+                        <button type="button" class="fun-game-button" id="coinStop" hidden>Stop Camera</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>Campus Connect</h3>
+
+        <p>Your College Digital Hub</p>
+
+        <p>Developed by First Year Engineering Students</p>
+
+    </footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+    <script src="game.js"></script>
+<script>
+    (() => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const textSelector = "h1, h2, h3, p, a, button, label, small, strong, li, span";
+        let activeText = null;
+
+        function resetActiveText() {
+            if (!activeText) return;
+            activeText.classList.remove("cursor-reactive-active");
+            activeText = null;
+        }
+
+        document.addEventListener("pointermove", event => {
+            if (event.pointerType !== "mouse") return;
+
+            const text = event.target instanceof Element
+                ? event.target.closest(textSelector)
+                : null;
+
+            if (!text || text.closest("input, select, textarea")) {
+                resetActiveText();
+                return;
+            }
+
+            if (activeText && activeText !== text) {
+                resetActiveText();
+            }
+
+            activeText = text;
+            const bounds = text.getBoundingClientRect();
+            const shiftX = ((event.clientX - bounds.left) / bounds.width - 0.5) * 6;
+            const shiftY = ((event.clientY - bounds.top) / bounds.height - 0.5) * 6;
+            text.style.setProperty("--cursor-shift-x", shiftX.toFixed(1) + "px");
+            text.style.setProperty("--cursor-shift-y", shiftY.toFixed(1) + "px");
+            text.classList.add("cursor-reactive-active");
+        });
+
+        document.addEventListener("pointerleave", resetActiveText, true);
+    })();
+</script>
+
+</body>
+</html>
