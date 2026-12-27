@@ -1004,6 +1004,28 @@ select:focus {
     background: rgba(255, 255, 255, 0.46);
     content: "";
     pointer-events: none;
+    animation: noticeOrbit 5.5s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+@keyframes noticeOrbit {
+    0% {
+        transform: translate(0, 0) scale(0.88);
+    }
+    50% {
+        transform: translate(-18px, 20px) scale(1);
+    }
+    100% {
+        transform: translate(-38px, 10px) scale(0.92);
+    }
+}
+
+.notice:nth-child(2)::after {
+    animation-delay: -1.8s;
+}
+
+.notice:nth-child(3)::after {
+    animation-delay: -3.6s;
 }
 
 .notice:hover {
