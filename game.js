@@ -53,6 +53,30 @@
             context.bezierCurveTo(650, 230, 700, 230, 890, 230);
             context.stroke();
 
+            context.setLineDash([7, 9]);
+            context.beginPath();
+            context.moveTo(480, 45);
+            context.lineTo(480, 420);
+            context.stroke();
+            context.setLineDash([]);
+
+            context.fillStyle = "rgba(116,100,168,.3)";
+            for (let stripe = 0; stripe < 5; stripe++) {
+                context.fillRect(448 + stripe * 14, 214, 8, 32);
+            }
+
+            [
+                { x: 255, y: 188 },
+                { x: 685, y: 255 }
+            ].forEach(bench => {
+                context.fillStyle = "#7d513e";
+                roundedRect(context, bench.x, bench.y, 32, 8, 3);
+                context.fill();
+                context.fillStyle = "#d6aa6a";
+                roundedRect(context, bench.x, bench.y - 4, 32, 6, 3);
+                context.fill();
+            });
+
             const buildings = [
                 { x: 90, y: 55, w: 180, h: 115, color: "#7464a8", label: "LIBRARY" },
                 { x: 650, y: 55, w: 180, h: 115, color: "#c56f7d", label: "LAB" },

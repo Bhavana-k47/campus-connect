@@ -2399,3 +2399,74 @@ footer {
         animation: none;
     }
 }
+
+.physics-module-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.physics-module-tabs button {
+    padding: 8px 12px;
+    border: 1px solid #505267;
+    border-radius: 999px;
+    background: #404257;
+    color: #F3F0E7;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.physics-module-tabs button[aria-pressed="true"] {
+    border-color: var(--lime);
+    background: var(--lime);
+    color: #181A26;
+}
+
+.physics-note-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.physics-note {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #505267;
+    border-radius: 12px;
+    background: rgba(24, 26, 38, 0.55);
+}
+
+.physics-note strong,
+.physics-note small {
+    display: block;
+}
+
+.physics-note small {
+    margin-top: 5px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #B5B3C2;
+}
+
+.physics-note a {
+    flex: 0 0 auto;
+    margin-top: 0;
+}
+
+.physics-notes-empty {
+    margin: 0;
+    color: #B5B3C2;
+    font-size: 13px;
+}
+
+@media (max-width: 520px) {
+    .physics-note {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

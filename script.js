@@ -104,7 +104,24 @@ const resources = [
         title: "Engineering Physics Notes",
         subject: "Physics",
         description: "Physics concepts and study materials.",
-        file: ""
+        modules: [
+            { number: 1, notes: [] },
+            { number: 2, notes: [] },
+            {
+                number: 3,
+                notes: [{
+                    title: "Quantum Gates",
+                    file: "assets/engineering-physics/module-3-quantum-gates.ppsm"
+                }]
+            },
+            {
+                number: 4,
+                notes: [{
+                    title: "Superconductivity",
+                    file: "assets/engineering-physics/module-4-superconductivity.pptx"
+                }]
+            }
+        ]
     },
 
     {
@@ -123,6 +140,32 @@ const resources = [
 
 ];
 
+function displayPhysicsNotes(physicsNotes, modules, selectedModule) {
+    const buttons = physicsNotes.querySelectorAll("[data-physics-module]");
+
+    buttons.forEach(button => {
+        const isSelected = button.dataset.physicsModule === selectedModule;
+        button.setAttribute("aria-pressed", String(isSelected));
+    });
+
+    const notes = modules
+        .filter(module => selectedModule === "all" || String(module.number) === selectedModule)
+        .flatMap(module => module.notes.map(note => ({ ...note, module: module.number })));
+    const notesList = physicsNotes.querySelector("[data-physics-note-list]");
+
+    notesList.innerHTML = notes.length
+        ? notes.map(note => `
+            <div class="physics-note">
+                <div>
+                    <strong>Module ${note.module}: ${note.title}</strong>
+                    <small>Presentation file</small>
+                </div>
+                <a href="${note.file}" download>Download presentation</a>
+            </div>
+        `).join("")
+        : `<p class="physics-notes-empty">No notes uploaded for this module yet.</p>`;
+}
+
 
 function displayResources(resourceItems) {
 
@@ -137,9 +180,23 @@ function displayResources(resourceItems) {
 
     resourceItems.forEach(resource => {
 
-        const downloadLink = resource.file
-            ? `<a href="${resource.file}" download>Download PDF</a>`
-            : `<small>PDF upload pending</small>`;
+        const resourceContent = resource.modules
+            ? `
+                <div class="physics-notes">
+                    <div class="physics-module-tabs" role="group" aria-label="Filter physics notes by module">
+                        <button type="button" data-physics-module="all" aria-pressed="true">All</button>
+                        ${resource.modules.map(module => `
+                            <button type="button" data-physics-module="${module.number}" aria-pressed="false">
+                                Module ${module.number}
+                            </button>
+                        `).join("")}
+                    </div>
+                    <div class="physics-note-list" data-physics-note-list aria-live="polite"></div>
+                </div>
+            `
+            : resource.file
+                ? `<a href="${resource.file}" download>Download PDF</a>`
+                : `<small>PDF upload pending</small>`;
 
         resourceList.innerHTML += `
             <div class="card">
@@ -147,13 +204,36 @@ function displayResources(resourceItems) {
                 <p>${resource.description}</p>
                 <small>Subject: ${resource.subject}</small>
                 <br>
-                ${downloadLink}
+                ${resourceContent}
             </div>
         `;
+
+        if (resource.modules) {
+            displayPhysicsNotes(
+                resourceList.lastElementChild.querySelector(".physics-notes"),
+                resource.modules,
+                "all"
+            );
+        }
 
     });
 
 }
+
+document.getElementById("resourceList").addEventListener("click", event => {
+    const button = event.target instanceof Element
+        ? event.target.closest("[data-physics-module]")
+        : null;
+
+    if (!button) return;
+
+    const physicsNotes = button.closest(".physics-notes");
+    const physicsResource = resources.find(resource => resource.modules && physicsNotes.contains(button));
+
+    if (physicsResource) {
+        displayPhysicsNotes(physicsNotes, physicsResource.modules, button.dataset.physicsModule);
+    }
+});
 
 
 // Subject filter
